@@ -1,6 +1,6 @@
 -- Dwelling-unit density functions. Applied by apply_views.py before views/ (the
 -- parcel units view calls du_per_acre), with check_function_bodies off since
--- du_density() reads from vw_waltham_parcel_units_2025, which doesn't exist yet
+-- du_density() reads from vw_waltham_parcel_units, which doesn't exist yet
 -- on a fresh DB.
 
 -- Units per acre for a units count and an area polygon. Area is measured in
@@ -37,7 +37,7 @@ AS $$
     ),
     hits AS (
         SELECT p."UNITS", ST_Area(p.geom) AS m2
-        FROM public.vw_waltham_parcel_units_2025 AS p, a
+        FROM public.vw_waltham_parcel_units AS p, a
         WHERE p.geom && a.g  -- bbox prefilter so the parcel GiST index is used
           AND ST_Intersects(a.g, ST_PointOnSurface(p.geom))
     )

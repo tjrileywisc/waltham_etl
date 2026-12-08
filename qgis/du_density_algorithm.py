@@ -68,8 +68,8 @@ class DuDensityAlgorithm(QgsProcessingAlgorithm):
             "A parcel counts toward a polygon if its point-on-surface falls inside it, so "
             "non-overlapping polygons (wards, zones) never double-count. Density is net: "
             "units / land area of those parcels, excluding streets, rail and water.\n\n"
-            "Unit counts come from the assessor table referenced by "
-            "vw_waltham_parcel_units_YYYY in the database. du_per_acre is NULL where a "
+            "Unit counts come from vw_waltham_parcel_units in the database "
+            "(see its UNITS_VINTAGE column). du_per_acre is NULL where a "
             "polygon contains no parcels."
         )
 
